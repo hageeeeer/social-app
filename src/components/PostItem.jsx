@@ -78,7 +78,7 @@ export default function PostItem({ postItem, isHome }) {
       <Divider />
 
       <CardBody>
-        <img src={image} className="w-full h-[400px]" alt="" />
+       {image&& <img src={image} className="w-full h-100" alt="" />}
         <p className="my-3">{body}</p>
       </CardBody>
       <Divider />

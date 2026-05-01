@@ -58,38 +58,51 @@ export default function AddComment({ id}) {
   }
 
   return (
-    <div>
-      <form className="w-full" onSubmit={handleSubmit(handleAddComment)}>
+   <div>
+  <form className="w-full" onSubmit={handleSubmit(handleAddComment)}>
+    <label htmlFor="comment" className="sr-only">Add comment</label>
+    <div className="relative flex items-center">
+      <input
+        type="text"
+        id="comment"
+        className="rounded-2xl block w-full py-3 ps-9 pe-36 bg-neutral-secondary-medium border border-default-medium text-heading text-sm focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+        placeholder="Add a comment..."
+        {...register("content")}
+      />
+
+      {/* Paperclip icon - positioned inside input on the left */}
+      <div className="absolute start-3 flex items-center">
+        <input
+          type="file"
+          id="fileInput"
+          className="hidden"
+          {...register("image")}
+        />
         <label
-          htmlFor="search"
-          className="block mb-2.5 text-sm font-medium text-heading sr-only "
+          htmlFor="fileInput"
+          className="cursor-pointer text-body hover:text-heading transition-colors"
         >
-          Search
+          <i className="fa-solid fa-paperclip text-sm"></i>
         </label>
-        <div className="relative">
-          <input
-            type="search"
-            id="search"
-            className="rounded-2xl  block w-full p-3 ps-9 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
-            placeholder="add comment ...."
-            {...register("content")}
-          />
-          <div className="flex   bg-red-500 relative">
-            <input type="file" id="fileInput" className="hidden"  {...register("image")}/>
-            <label htmlFor="fileInput">
-              <i class="fa-solid fa-paperclip absolute top-1/2 start-1 translate-y-[-50%]"></i>
-            </label>
-            <Button
-              type="submit"
-              variant="solid"
-              color="primary"
-              className="absolute end-1.5 bottom-7 text-white "
-            >
-                {isPending?<i className="fa-solid fa-spinner fa-spin"></i>:'add Comment'}
-            </Button>
-          </div>
-        </div>
-      </form>
+      </div>
+
+      {/* Submit button - positioned inside input on the right */}
+      <div className="absolute end-1.5">
+        <Button
+          type="submit"
+          variant="solid"
+          color="primary"
+          className="text-white text-sm px-4 py-1.5"
+        >
+          {isPending ? (
+            <i className="fa-solid fa-spinner fa-spin"></i>
+          ) : (
+            "Add comment"
+          )}
+        </Button>
+      </div>
     </div>
+  </form>
+</div>
   );
 }
